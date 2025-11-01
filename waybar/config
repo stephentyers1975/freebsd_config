@@ -1,0 +1,81 @@
+{
+    // --- Bar Position and Structure ---
+    "layer": "top",
+    "position": "top",
+    "exclusive": true,
+    "modules-left": [
+        "hyprland/workspaces" // Show workspaces
+    ],
+    "modules-center": [
+        "hyprland/window"      // Show active window title
+    ],
+    "modules-right": [
+        "memory",
+        "cpu",
+        "clock",
+	"battery",
+	"custom/power",
+    ],
+
+    // --- Module Definitions ---
+
+    // Hyprland Workspaces
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "default": "•"
+        }
+    },
+
+    // Hyprland Active Window Title
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 80
+    },
+
+    // Memory Usage (Percentage)
+    "memory": {
+        "format": "RAM: {}%"
+    },
+
+    // CPU Usage (Percentage)
+    "cpu": {
+        "format": "CPU: {usage}%"
+    },
+
+    // Clock (Time and Date)
+    "clock": {
+    // Use {0: ... } to explicitly tell Waybar which time source to format.
+    "format": " {0:%a %b %d} |  {0:%H:%M}", 
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+        "battery": {
+        "states": {
+            // "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon}",
+        // "format-good": "", // An empty format will hide the module
+        // "format-full": "",
+        "format-icons": ["", "", "", "", ""]
+    },
+   // custom/power
+   // --- Add this Power Module Definition ---
+    "custom/power": {
+        "format": "⏻", // U+23FB Power Symbol (Nerd Font)
+        "tooltip": true,
+        "on-click": "~/.config/waybar/scripts/powermenu.sh", // <--- EXECUTE OUR SCRIPT
+        "interval": "once" // Only run once on Waybar startup
+    }
+
+}

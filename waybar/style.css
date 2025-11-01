@@ -1,0 +1,56 @@
+* {
+    /* Set a nice, readable font (adjust this if FiraCode isn't installed) */
+    font-family: monospace; 
+    font-size: 13px;
+    min-height: 0;
+}
+
+#waybar {
+    background: #1e1e2e; /* Dark, subtle background */
+    color: #cdd6f4;     /* Light text for contrast */
+    border-radius: 0px;
+}
+
+/* Base style for all modules */
+#memory,
+#cpu,
+#clock {
+    padding: 0 10px;
+    background: #313244; /* Slightly different background for modules */
+    margin: 0 4px;
+    border-radius: 4px;
+}
+
+#battery {
+    padding: 0 10px;
+    background: #313244; /* Slightly different background for modules */
+    margin: 0 4px;
+    border-radius: 4px;
+}
+
+/* Style for workspaces */
+#workspaces button {
+    padding: 0 10px;
+    color: #585b70;
+    background: transparent;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+}
+
+/* Style for active workspace */
+#workspaces button.active {
+    color: #89b4fa; /* Blue highlight */
+    border-bottom: 2px solid #89b4fa;
+}
+
+/* Style for the active window title */
+#window {
+    font-weight: bold;
+    color: #a6e3a1;
+}
+#custom-power {
+    color: #e06c75; /* A subtle red/orange color */
+    background: #4b5263;
+    font-size: 16px; /* Make the icon slightly larger */
+    padding: 0 12px;
+}
